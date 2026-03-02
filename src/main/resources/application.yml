@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: a-c
+  config:
+#    import: "configserver:http://localhost:8889,configserver:http://localhost:8890" # sb3 servers
+    import: "configserver:http://localhost:8888,configserver:http://localhost:8891"  # sb2 servers
+
+app:
+  message: "Hello from local application.yml"
+server:
+  port: 8085
+
+management:
+  endpoints:
+    web:
+      base-path: /
+      exposure:
+        include: env
+  endpoint:
+    env:
+      show-values: ALWAYS
